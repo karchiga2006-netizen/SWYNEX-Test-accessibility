@@ -1,22 +1,18 @@
-# Support Ticket Dashboard – Mock API Integration
+# Support Ticket Dashboard – Accessibility Testing
 
 ## Project Overview
-A React-based Support Ticket Dashboard developed using React JS and Vite. This application integrates a Mock REST API using JSON Server to fetch and display support ticket data. It includes loading, error, and empty states for better user experience.
+A React-based Support Ticket Dashboard developed using React JS and Vite. This project focuses on testing keyboard accessibility, focus order, and keyboard controls.
 
 ## Features
-- Fetch support tickets from a Mock REST API.
-- Display ticket details dynamically.
+- Display support ticket details dynamically.
 - Search tickets by Ticket ID, Subject, and Assignee.
-- Filter tickets by Status.
-- Filter tickets by Priority.
+- Filter tickets by Status and Priority.
 - Filter tickets by Assignee.
-- Sort tickets by Ticket ID, Subject, Priority, Status, and Assignee.
+- Sort ticket details.
 - Display ticket statistics.
-- Show loading state while fetching data.
-- Show error message if API fetching fails.
-- Show an empty-state message when no matching tickets are found.
-- Reset all filters.
-- Responsive dashboard interface.
+- Keyboard navigation using Tab.
+- Reverse keyboard navigation using Shift + Tab.
+- Search interaction using the Enter key.
 
 ## Technologies Used
 - HTML5
@@ -25,89 +21,86 @@ A React-based Support Ticket Dashboard developed using React JS and Vite. This a
 - React JS
 - Vite
 - JSON Server
-- Mock REST API
+- Google Chrome
 
 ## Project Structure
 ```text
-SWYNEX-Integrate-mock-API/
+SWYNEX-Test-accessibility/
 │
 ├── public/
 ├── src/
-│   ├── main.jsx
-│   ├── style.css
-│   └── tickets.js
-│
 ├── mock-input.json
-├── index.html
+├── data-dictionary.csv
+├── validation-report.md
+├── task04-screenshots/
+│   ├── 01-tab-navigation.png
+│   ├── 02-reverse-focus.png
+│   └── 03-enter-key.png
 ├── package.json
 ├── package-lock.json
-├── README.md
-└── screenshots/
-    ├── 01-search-test.png
-    ├── 02-status-test.png
-    └── 03-empty-state-test.png
+└── README.md
 ```
 
 ## Installation and Setup
 
 1. Open the project folder in VS Code.
-2. Open the terminal.
-3. Install dependencies:
+2. Install dependencies:
 
 ```bash
 npm.cmd install
 ```
 
-4. Start the Mock API server:
+3. Start the Mock API server:
 
 ```bash
 npm.cmd run api
 ```
 
-5. Open another terminal.
-6. Start the React development server:
+4. Open another terminal and run:
 
 ```bash
 npm.cmd run dev
 ```
 
-7. Open the local URL displayed in the terminal.
+5. Open the local URL displayed in the terminal.
 
-## API Details
-- API Type: Mock REST API
-- API Tool: JSON Server
-- Endpoint: `http://localhost:3001/tickets`
-- HTTP Method: GET
-- Data Source: `mock-input.json`
+## Accessibility Testing
 
-## Production Build
+### Test 1 – Tab Navigation
+- Expected: Focus moves through interactive elements in order.
+- Observed: Focus moved correctly.
+- Result: PASS.
 
-Run the following command:
+### Test 2 – Reverse Focus
+- Expected: Shift + Tab moves focus backwards.
+- Observed: Focus moved backwards correctly.
+- Result: PASS.
 
-```bash
-npm.cmd run build
-```
+### Test 3 – Enter Key
+- Expected: Enter activates the selected search action.
+- Observed: Search worked successfully.
+- Result: PASS.
 
-The production files will be generated inside the `dist` folder.
+## Validation Evidence
 
-## Testing and Validation
+Screenshots are available in the `task04-screenshots` folder.
 
-The following validation cases were tested:
-
-1. **Search Test** – Searching with a valid Ticket ID displays the matching ticket. – Passed.
-2. **Status Filter Test** – Selecting Open displays only open tickets. – Passed.
-3. **Empty State Test** – Searching with an invalid Ticket ID displays the "No tickets found" message. – Passed.
+1. 01-tab-navigation.png
+2. 02-reverse-focus.png
+3. 03-enter-key.png
 
 ## Assumptions and Limitations
 - Uses synthetic practice ticket data.
-- JSON Server is used as a mock API.
-- Ticket data is stored locally in `mock-input.json`.
-- The application uses GET requests to retrieve ticket data.
-- No production database or authentication is included.
+- Testing was performed manually using keyboard controls.
+- Testing was conducted in a local development environment.
+- Screen reader compatibility was not tested.
+
+## Conclusion
+The Support Ticket Dashboard was tested for keyboard navigation, reverse focus navigation, and Enter key functionality.
 
 ## Project Details
 **Internship:** Swynex React JS Development Internship
 
-**Task:** Task 03 – Integrate Mock API
+**Task:** Task 04 – Test Accessibility
 
-**Project:** Support Ticket Dashboard with Mock API Integration
+**Project:** Support Ticket Dashboard

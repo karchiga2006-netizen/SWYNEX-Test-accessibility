@@ -1,0 +1,5 @@
+Test Case,Expected Result,Observed Result,Status,Evidence
+Tab Navigation,Focus moves in correct order,Focus moved correctly,PASS,01-tab-navigation.png
+Reverse Focus,Shift+Tab moves to previous element,Focus moved backwards correctly,PASS,02-reverse-focus.png
+Enter Key,Enter activates search,Search worked successfully,PASS,03-enter-key.png
+Invalid Search,No matching tickets should be displayed,No results message displayed,PASS,05-invalid-search.png
